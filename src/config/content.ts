@@ -464,6 +464,11 @@ export const FINAL = {
   question: 'Vamos caminhar juntos?',
   speaker: SPEAKER,
   logo: LOGO.onDark,
+  /** Logo do Self-Med Club, com a mesma animação da proposta (dr.gustavosa.com.br/selfmedclub/proposta) */
+  club: {
+    symbol: { src: 'assets/selfmedclub-brasao.svg', viewBox: '0 0 444.73 513.58', alt: 'Brasão Self-Med Club' },
+    wordmark: { src: 'assets/selfmedclub-logo.svg', viewBox: '0 0 1031.64 327.97', alt: 'Self-Med Club' },
+  },
 }
 
 /* ================================================================== */

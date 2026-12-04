@@ -24,6 +24,8 @@ O design system é idêntico ao da apresentação de referência do Plano 2027 (
 | `accent-soft` | `#1e3fa8` 12% | Faixas de destaque (callouts) |
 | `yes` / `yes-soft` | `#15803d` | Checks positivos ("Para quem é") |
 | `no` / `no-soft` | `#b91c1c` | Alertas ("Erros que eu não repetiria", impostos) |
+| `club-ivory` | `#dcddcf` | Marfim da marca Self-Med Club (logo do último slide) |
+| `metal-shadow` / `metal-mid` / `metal-light` / `metal-warm` | `#8e95ab` / `#c9cdd8` / `#ffffff` / `#e9e5d3` | Traço metálico da revelação do logo Self-Med Club |
 
 **Gradientes:**
 - `--gradient-accent`: o fundo azul.
@@ -100,6 +102,7 @@ Os tamanhos são do palco de 1920×1080. O palco inteiro escala para a tela.
 | `Callout`, `SideNote`, `ArrowBubble`, `IconList` | `ui/Card.tsx` | Faixa azul, nota com barra lateral, setas, listas |
 | `Counter`, `Bar` | `ui/Counter.tsx` | Números animados e barras de percentual |
 | `Avatar`, `BleedPhoto`, `PhotoSeal` | `ui/Media.tsx` | Foto redonda, foto sangrada com máscara, selo "Pode tirar foto" |
+| `LogoReveal` | `ui/LogoReveal.tsx` | Revelação do logo Self-Med Club, igual à capa da proposta (dr.gustavosa.com.br/selfmedclub/proposta): traço metálico desenha, preenche e um brilho varre a cada ~8 s |
 | `QuizSlide`, `QuoteSlide`, `ChapterSlide`, `StatementSlide`, `CalcTable` | `slides/patterns.tsx` | Padrões de slide reutilizáveis |
 
 Os ícones são do Tabler, via `react-icons/tb`.
@@ -113,4 +116,5 @@ Os ícones são do Tabler, via `react-icons/tb`.
 | `gustavo-sa-anfitriao.webp` | Slide 12 | Sangrada à esquerda (700px), máscara em degradê |
 | `gustavo-sa-avatar.webp` | Capa (01) e encerramento (45) | Recorte quadrado do rosto, avatar com anel |
 | `gustavo-sa-consultorio.webp` | Slide 42 (Self-Med Club) | Sangrada à direita (760px), máscara em degradê |
+| `selfmedclub-brasao.svg`, `selfmedclub-logo.svg` | Slide 45 (encerramento) | Brasão (210px) sobre o nome (400px), à direita do texto, com `LogoReveal` |
 | `rafael-ultramar.jpg`, `julio-lara.webp`, `alisson.webp`, `daniel-lara.webp` | Slide 34 | Avatares 120px (`alisson.webp`: recorte quadrado do rosto, 360px) |

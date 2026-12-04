@@ -28,6 +28,13 @@
   --color-no: #b91c1c;
   --color-no-soft: #b91c1c14;
 
+  /* Self-Med Club (último slide): marfim da marca e traço metálico da revelação do logo */
+  --color-club-ivory: #dcddcf;
+  --color-metal-shadow: #8e95ab;
+  --color-metal-mid: #c9cdd8;
+  --color-metal-light: #ffffff;
+  --color-metal-warm: #e9e5d3;
+
   /* Gradientes */
   --gradient-accent: linear-gradient(145deg, #3a5bd0 0%, #1e3fa8 55%, #162f80 100%);
   --gradient-accent-btn: linear-gradient(135deg, #4a6be0 0%, #2a4fc4 45%, #1e3fa8 100%);
