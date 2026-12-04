@@ -361,7 +361,7 @@ export const OUVIMOS = {
   speakers: [
     { topic: 'Preço e concorrência', name: 'Dr. Rafael Ultramar', photo: 'assets/rafael-ultramar.jpg', initials: 'RU' },
     { topic: 'Conversão', name: 'Júlio Lara', photo: 'assets/julio-lara.webp', initials: 'JL' },
-    { topic: 'Gestão e empreendedorismo', name: 'Alisson', photo: undefined, initials: 'A' },
+    { topic: 'Gestão e empreendedorismo', name: 'Alisson', photo: 'assets/alisson.webp', initials: 'A' },
     { topic: 'Posicionamento e demanda', name: 'Daniel Lara', photo: 'assets/daniel-lara.webp', initials: 'DL' },
   ],
 }
@@ -510,7 +510,7 @@ export const NOTES: Record<string, string> = {
   recorde: 'Foi um recorde. O cenário atual não é esse.',
   erros: 'Erros que eu não repetiria.',
   caos: '[03 · 2027] Cenário, decisões e próximos passos.',
-  ouvimos: 'Recapitular os palestrantes do dia. Foto do Alisson pendente (está com a inicial).',
+  ouvimos: 'Recapitular os palestrantes do dia.',
   concorrencia: 'Diferenciação deixa de ser opcional.\n\nFonte: Demografia Médica no Brasil 2025.',
   impostos: 'Fonte: Lei Complementar 214/2025.',
   'pessoa-fisica': 'Fonte: Lei 15.270/2025.',

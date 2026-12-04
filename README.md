@@ -68,5 +68,4 @@ Para mudar a pasta ou o domínio, troque `proposta-gustavo-plano2027` e `novadim
 
 Pendências:
 
-- [ ] Foto do Alisson (slide 34): salvar em `public/assets/` e preencher `photo` em `OUVIMOS` (`content.ts`)
 - [ ] Copiar as regras de `public/robots.txt` para o `robots.txt` da raiz de novadimensaohub.com.br, porque os buscadores só leem o da raiz

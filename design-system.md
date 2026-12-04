@@ -113,5 +113,4 @@ Os ícones são do Tabler, via `react-icons/tb`.
 | `gustavo-sa-anfitriao.webp` | Slide 12 | Sangrada à esquerda (700px), máscara em degradê |
 | `gustavo-sa-avatar.webp` | Capa (01) e encerramento (45) | Recorte quadrado do rosto, avatar com anel |
 | `gustavo-sa-consultorio.webp` | Slide 42 (Self-Med Club) | Sangrada à direita (760px), máscara em degradê |
-| `rafael-ultramar.jpg`, `julio-lara.webp`, `daniel-lara.webp` | Slide 34 | Avatares 120px |
-| ⚠️ Foto do Alisson | Slide 34 | **Pendente**: hoje aparece a inicial "A" |
+| `rafael-ultramar.jpg`, `julio-lara.webp`, `alisson.webp`, `daniel-lara.webp` | Slide 34 | Avatares 120px (`alisson.webp`: recorte quadrado do rosto, 360px) |
