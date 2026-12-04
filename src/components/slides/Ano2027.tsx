@@ -33,7 +33,6 @@ import { DarkBackdrop } from '@/components/ui/Backdrops'
 import { Card, CardBody, CardTitle, IconBadge, IconList, NumberBadge, Tag } from '@/components/ui/Card'
 import { Bar, Counter } from '@/components/ui/Counter'
 import { Eyebrow, SlideHeader, Source } from '@/components/ui/Heading'
-import { LogoReveal } from '@/components/ui/LogoReveal'
 import { Avatar, BleedPhoto, PhotoSeal } from '@/components/ui/Media'
 import { Reveal, Step } from '@/components/ui/Reveal'
 import { Slide } from '@/components/ui/Slide'
@@ -329,40 +328,15 @@ export function ParaQuem() {
 }
 
 /* 45 · Encerramento -------------------------------------------------- */
-/** Cores do logo no fundo escuro, como na capa da proposta: o azul original vira branco */
-const CLUB_SYMBOL_COLORS = { 'cls-1': 'var(--color-club-ivory)' }
-const CLUB_WORDMARK_COLORS = { 'cls-1': 'var(--color-on-dark)', 'cls-2': 'var(--color-club-ivory)' }
-
 export function Final() {
-  const { title, question, speaker, logo, club } = FINAL
+  const { title, question, speaker, logo } = FINAL
   return (
-    <Slide surface="dark" wide backdrop={<DarkBackdrop anchor="bottom-right" />}>
-      <div className="my-auto grid grid-cols-[1fr_auto] items-center gap-20">
-        <div>
-          <WordReveal parts={toParts(title)} className="text-h2 font-semibold text-on-dark" highlightClassName="text-accent-on-dark" delay={0.3} gap={0.05} />
-          <Reveal base={1.6} className="mt-14">
-            <p className="text-h1 font-semibold whitespace-nowrap text-accent-on-dark">{question}</p>
-          </Reveal>
-        </div>
-        <div className="flex w-[400px] flex-col items-center gap-12">
-          <LogoReveal
-            src={club.symbol.src}
-            viewBox={club.symbol.viewBox}
-            label={club.symbol.alt}
-            colors={CLUB_SYMBOL_COLORS}
-            delay={0.6}
-            className="w-[210px]"
-          />
-          <LogoReveal
-            src={club.wordmark.src}
-            viewBox={club.wordmark.viewBox}
-            label={club.wordmark.alt}
-            colors={CLUB_WORDMARK_COLORS}
-            delay={1.5}
-            strokeWidth={2}
-            className="w-full"
-          />
-        </div>
+    <Slide surface="dark" backdrop={<DarkBackdrop anchor="bottom-right" />}>
+      <div className="my-auto">
+        <WordReveal parts={toParts(title)} className="text-h2 font-semibold text-on-dark" highlightClassName="text-accent-on-dark" delay={0.3} gap={0.05} />
+        <Reveal base={1.6} className="mt-14">
+          <p className="text-h1 font-semibold text-accent-on-dark">{question}</p>
+        </Reveal>
       </div>
       <Reveal base={2} className="flex items-center gap-6 border-t border-on-dark/15 pt-8">
         <Avatar src={speaker.avatar} alt={speaker.name} size={64} />
