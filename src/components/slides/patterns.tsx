@@ -148,7 +148,7 @@ export function StatementSlide({
         uppercase ? 'text-display tracking-[-0.02em] uppercase' : 'text-h1 tracking-[-0.035em]',
       )}
     >
-      {line2}
+      <RichText text={line2} />
     </p>
   )
   return (
@@ -165,7 +165,7 @@ export function StatementSlide({
         ) : (
           <WordReveal
             as="p"
-            parts={[{ text: line2, highlight: true }]}
+            parts={line2.split('\n').flatMap((text, i) => (i > 0 ? [{ br: true as const }, { text, highlight: true }] : [{ text, highlight: true }]))}
             className={cn(
               'mt-4 font-semibold',
               uppercase ? 'text-display tracking-[-0.02em] uppercase' : 'text-h1 tracking-[-0.035em]',

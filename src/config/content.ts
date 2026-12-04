@@ -50,7 +50,7 @@ export const LEMBRA = {
 export const NINGUEM = {
   eyebrow: 'O que ninguém nos contou',
   line1: 'Aprendemos a cuidar da vida dos outros.',
-  line2: 'Quem nos ensinou a construir a nossa?',
+  line2: 'Quem nos ensinou\na construir a nossa?',
 }
 
 export type QuizData = {
