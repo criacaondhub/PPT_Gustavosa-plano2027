@@ -41,10 +41,32 @@ A ordem dos slides e o número de cliques de cada um ficam em `src/slides.ts`.
 
 ## Publicar
 
-`vite.config.ts` usa `base: './'`, então o `dist/` funciona em qualquer subpasta do domínio, por exemplo `novadimensaohub.com.br/proposta-gustavo-plano2027/`.
+Endereço: **https://novadimensaohub.com.br/proposta-gustavo-plano2027/**
 
-Pendências antes do deploy:
+Usa a mesma estrutura da palestra do Julio, na mesma VPS: Docker Swarm, Traefik e a rede `nddNet`.
 
-- [ ] Trocar `og:image` no `index.html` pela URL absoluta final, para a prévia no WhatsApp e no LinkedIn
-- [ ] Adicionar `og:url` e `canonical` com o endereço final
+| Arquivo | Função |
+|---|---|
+| `Dockerfile` | Faz o build com Node 22 e serve o `dist/` com nginx em `/proposta-gustavo-plano2027/` |
+| `nginx.conf` | Põe a barra no fim do endereço, cuida do cache e redireciona `/` para a apresentação |
+| `docker-compose.yml` | Stack do Portainer/Swarm: o Traefik encaminha só essa subpasta, e o resto do domínio continua no site principal |
+| `build.sh` | Deploy na VPS: `git pull`, build da imagem, `stack deploy` e recriação do serviço |
+
+**Primeiro deploy**, na VPS:
+
+```bash
+git clone https://github.com/criacaondhub/PPT_Gustavosa-plano2027.git
+cd PPT_Gustavosa-plano2027
+bash build.sh
+```
+
+**Atualizar** depois de um push: entrar na pasta e rodar `bash build.sh` de novo.
+
+O endereço sem a barra final (`/proposta-gustavo-plano2027`) é redirecionado para a versão com barra, e o `#n` do slide é mantido.
+
+Para mudar a pasta ou o domínio, troque `proposta-gustavo-plano2027` e `novadimensaohub.com.br` em `Dockerfile`, `nginx.conf`, `docker-compose.yml`, `build.sh`, `index.html` (`canonical`, `og:url`, `og:image`), `public/robots.txt`, `public/sitemap.xml` e `public/llms.txt`.
+
+Pendências:
+
 - [ ] Foto do Alisson (slide 34): salvar em `public/assets/` e preencher `photo` em `OUVIMOS` (`content.ts`)
+- [ ] Copiar as regras de `public/robots.txt` para o `robots.txt` da raiz de novadimensaohub.com.br, porque os buscadores só leem o da raiz

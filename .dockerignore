@@ -1,0 +1,12 @@
+# Não levar para dentro da imagem: dependências e build locais (binários nativos do Windows
+# quebram o build Linux), histórico do git e arquivos de trabalho.
+node_modules
+dist
+.git
+.gitignore
+.vscode
+.idea
+*.log
+.env
+.env.*
+lighthouse-report*.json
