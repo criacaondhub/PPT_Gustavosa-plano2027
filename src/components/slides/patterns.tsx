@@ -47,6 +47,7 @@ export function QuizSlide({ data }: { data: QuizData }) {
 export function QuoteSlide({ surface, quote, lead }: { surface: Surface; quote: string; lead: string }) {
   const p = PALETTE[surface]
   const glyph = { light: 'text-accent', dark: 'text-accent-on-dark', accent: 'text-on-dark/40' }[surface]
+  const words = quote.replace(/==|\n/g, ' ').trim().split(/\s+/).length
   return (
     <Slide surface={surface} backdrop={surface === 'dark' ? <DarkBackdrop anchor="bottom-left" /> : undefined}>
       <div className="my-auto">
@@ -67,6 +68,18 @@ export function QuoteSlide({ surface, quote, lead }: { surface: Surface; quote: 
           underline={surface !== 'accent'}
           delay={0.25}
           gap={0.05}
+          trailing={
+            <span className="relative inline-block w-[92px] font-normal" aria-hidden>
+              <motion.span
+                className={cn('absolute top-[-104px] left-[14px] font-[Georgia,serif] text-[300px] leading-[0.9]', glyph)}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: EASE, delay: 0.25 + words * 0.05 + 0.35 }}
+              >
+                ”
+              </motion.span>
+            </span>
+          }
         />
         <Reveal base={1.4} className="mt-16 max-w-[1180px]">
           <SideNote>

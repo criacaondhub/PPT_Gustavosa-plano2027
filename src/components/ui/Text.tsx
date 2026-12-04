@@ -1,4 +1,4 @@
-import { Fragment, type ElementType } from 'react'
+import { Fragment, type ElementType, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { EASE } from '@/lib/motion'
@@ -71,6 +71,7 @@ export function WordReveal({
   underline,
   delay = 0,
   gap = 0.06,
+  trailing,
 }: {
   parts: TitlePart[]
   as?: ElementType
@@ -79,6 +80,8 @@ export function WordReveal({
   underline?: boolean
   delay?: number
   gap?: number
+  /** Elemento extra no fim do texto, na mesma linha (ex.: aspas de fechamento) */
+  trailing?: ReactNode
 }) {
   const { segments, totalWords } = tokenize(parts)
   const Tag = as
@@ -121,6 +124,7 @@ export function WordReveal({
           </span>
         )
       })}
+      {trailing}
     </Tag>
   )
 }

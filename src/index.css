@@ -120,9 +120,12 @@
     text-wrap: balance;
     font-weight: 600;
   }
+  /* Todas as linhas dos slides quebram de forma equilibrada */
+  body,
   p,
-  li {
-    text-wrap: pretty;
+  li,
+  blockquote {
+    text-wrap: balance;
   }
   @media (prefers-reduced-motion: reduce) {
     *,
