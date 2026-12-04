@@ -1,14 +1,14 @@
 version: "3.7"
 
 # Palestra Plano 2027 · Dr. Gustavo Sá
-# Publicada em https://novadimensaohub.com.br/proposta-gustavo-plano2027/
+# Publicada em https://dr.gustavosa.com.br/PPT_Gustavo-plano2027/
 
 services:
-  proposta-gustavo-plano2027:
-    image: proposta-gustavo-plano2027:latest
+  ppt-gustavo-plano2027:
+    image: ppt-gustavo-plano2027:latest
     build: .
     networks:
-      - nddNet
+      - GustavoSaNet
     deploy:
       mode: replicated
       replicas: 1
@@ -17,18 +17,18 @@ services:
           - node.role == manager
       labels:
         - traefik.enable=true
-        # Só /proposta-gustavo-plano2027 e /proposta-gustavo-plano2027/...: o resto de novadimensaohub.com.br
-        # continua no site principal. O caminho chega inteiro ao container (sem strip de prefixo).
-        - traefik.http.routers.proposta-gustavo-plano2027.rule=Host(`novadimensaohub.com.br`) && (Path(`/proposta-gustavo-plano2027`) || PathPrefix(`/proposta-gustavo-plano2027/`))
-        # Acima do site principal, que responde pelo domínio inteiro
-        - traefik.http.routers.proposta-gustavo-plano2027.priority=1000
-        - traefik.http.routers.proposta-gustavo-plano2027.entrypoints=websecure
-        - traefik.http.routers.proposta-gustavo-plano2027.tls.certresolver=letsencryptresolver
-        - traefik.http.routers.proposta-gustavo-plano2027.service=proposta-gustavo-plano2027
-        - traefik.http.services.proposta-gustavo-plano2027.loadbalancer.server.port=80
-        - traefik.http.services.proposta-gustavo-plano2027.loadbalancer.passHostHeader=true
+        # Só /PPT_Gustavo-plano2027 e /PPT_Gustavo-plano2027/...: o resto de dr.gustavosa.com.br
+        # continua no site atual. O caminho chega inteiro ao container (sem strip de prefixo).
+        - traefik.http.routers.ppt-gustavo-plano2027.rule=Host(`dr.gustavosa.com.br`) && (Path(`/PPT_Gustavo-plano2027`) || PathPrefix(`/PPT_Gustavo-plano2027/`))
+        # Prioridade explícita: vence o router do site principal no mesmo domínio
+        - traefik.http.routers.ppt-gustavo-plano2027.priority=2000
+        - traefik.http.routers.ppt-gustavo-plano2027.entrypoints=websecure
+        - traefik.http.routers.ppt-gustavo-plano2027.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.ppt-gustavo-plano2027.service=ppt-gustavo-plano2027
+        - traefik.http.services.ppt-gustavo-plano2027.loadbalancer.server.port=80
+        - traefik.http.services.ppt-gustavo-plano2027.loadbalancer.passHostHeader=true
 
 networks:
-  nddNet:
-    name: nddNet
+  GustavoSaNet:
+    name: GustavoSaNet
     external: true

@@ -1,18 +1,18 @@
 # Palestra "O caminho da prosperidade médica" · Plano 2027 · Dr. Gustavo Sá
-# Publicada em https://novadimensaohub.com.br/proposta-gustavo-plano2027/
+# Publicada em https://dr.gustavosa.com.br/PPT_Gustavo-plano2027/
 #
 # Observação: os buscadores leem só o robots.txt da raiz do domínio
-# (novadimensaohub.com.br/robots.txt, do site principal). Este arquivo documenta as regras
+# (dr.gustavosa.com.br/robots.txt, do site principal). Este arquivo documenta as regras
 # desta subpasta; para valerem, copie-as para o robots.txt da raiz.
 
 User-agent: *
-Allow: /proposta-gustavo-plano2027/
+Allow: /PPT_Gustavo-plano2027/
 
 # Bloquear URLs com dados pessoais ou de campanha (LGPD)
-Disallow: /proposta-gustavo-plano2027/*?nome=*
-Disallow: /proposta-gustavo-plano2027/*?email=*
-Disallow: /proposta-gustavo-plano2027/*?telefone=*
-Disallow: /proposta-gustavo-plano2027/*?mensagem=*
-Disallow: /proposta-gustavo-plano2027/*utm_*
+Disallow: /PPT_Gustavo-plano2027/*?nome=*
+Disallow: /PPT_Gustavo-plano2027/*?email=*
+Disallow: /PPT_Gustavo-plano2027/*?telefone=*
+Disallow: /PPT_Gustavo-plano2027/*?mensagem=*
+Disallow: /PPT_Gustavo-plano2027/*utm_*
 
-Sitemap: https://novadimensaohub.com.br/proposta-gustavo-plano2027/sitemap.xml
+Sitemap: https://dr.gustavosa.com.br/PPT_Gustavo-plano2027/sitemap.xml

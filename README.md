@@ -41,13 +41,13 @@ A ordem dos slides e o número de cliques de cada um ficam em `src/slides.ts`.
 
 ## Publicar
 
-Endereço: **https://novadimensaohub.com.br/proposta-gustavo-plano2027/**
+Endereço: **https://dr.gustavosa.com.br/PPT_Gustavo-plano2027/**
 
-Usa a mesma estrutura da palestra do Julio, na mesma VPS: Docker Swarm, Traefik e a rede `nddNet`.
+Usa a mesma estrutura da proposta do Self-Med Club (dr.gustavosa.com.br/selfmedclub/proposta): Docker Swarm, Traefik e a rede `GustavoSaNet`. O Traefik encaminha só essa pasta, então a página principal do domínio e a proposta continuam no ar.
 
 | Arquivo | Função |
 |---|---|
-| `Dockerfile` | Faz o build com Node 22 e serve o `dist/` com nginx em `/proposta-gustavo-plano2027/` |
+| `Dockerfile` | Faz o build com Node 22 e serve o `dist/` com nginx em `/PPT_Gustavo-plano2027/` |
 | `nginx.conf` | Põe a barra no fim do endereço, cuida do cache e redireciona `/` para a apresentação |
 | `docker-compose.yml` | Stack do Portainer/Swarm: o Traefik encaminha só essa subpasta, e o resto do domínio continua no site principal |
 | `build.sh` | Deploy na VPS: `git pull`, build da imagem, `stack deploy` e recriação do serviço |
@@ -62,10 +62,12 @@ bash build.sh
 
 **Atualizar** depois de um push: entrar na pasta e rodar `bash build.sh` de novo.
 
-O endereço sem a barra final (`/proposta-gustavo-plano2027`) é redirecionado para a versão com barra, e o `#n` do slide é mantido.
+O endereço sem a barra final (`/PPT_Gustavo-plano2027`) é redirecionado para a versão com barra, e o `#n` do slide é mantido. O caminho diferencia maiúsculas: `/ppt_gustavo-plano2027` (tudo minúsculo) cai no site principal.
 
-Para mudar a pasta ou o domínio, troque `proposta-gustavo-plano2027` e `novadimensaohub.com.br` em `Dockerfile`, `nginx.conf`, `docker-compose.yml`, `build.sh`, `index.html` (`canonical`, `og:url`, `og:image`), `public/robots.txt`, `public/sitemap.xml` e `public/llms.txt`.
+No Docker, a imagem, a stack e o serviço se chamam `ppt-gustavo-plano2027`, porque esses nomes só aceitam minúsculas.
+
+Para mudar a pasta ou o domínio, troque `PPT_Gustavo-plano2027` e `dr.gustavosa.com.br` em `Dockerfile`, `nginx.conf`, `docker-compose.yml`, `build.sh`, `index.html` (`canonical`, `og:url`, `og:image`), `public/robots.txt`, `public/sitemap.xml` e `public/llms.txt`.
 
 Pendências:
 
-- [ ] Copiar as regras de `public/robots.txt` para o `robots.txt` da raiz de novadimensaohub.com.br, porque os buscadores só leem o da raiz
+- [ ] Copiar as regras de `public/robots.txt` para o `robots.txt` da raiz de dr.gustavosa.com.br, porque os buscadores só leem o da raiz
